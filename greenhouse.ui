@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>智能温室大棚模糊控制系统</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="lblTitle">
+    <property name="geometry">
+     <rect>
+      <x>12</x>
+      <y>6</y>
+      <width>1176</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>15</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>智能温室大棚环境调控系统 · 模糊控制</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblTempIn">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>48</y>
+      <width>170</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>棚内温度 T（℃）</string>
+    </property>
+   </widget>
+   <widget class="QDial" name="dialTemp">
+    <property name="geometry">
+     <rect>
+      <x>24</x>
+      <y>68</y>
+      <width>104</width>
+      <height>104</height>
+     </rect>
+    </property>
+    <property name="minimum">
+     <number>10</number>
+    </property>
+    <property name="maximum">
+     <number>40</number>
+    </property>
+    <property name="singleStep">
+     <number>1</number>
+    </property>
+    <property name="pageStep">
+     <number>5</number>
+    </property>
+    <property name="value">
+     <number>31</number>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdTemp">
+    <property name="geometry">
+     <rect>
+      <x>140</x>
+      <y>82</y>
+      <width>112</width>
+      <height>44</height>
+     </rect>
+    </property>
+    <property name="digitCount">
+     <number>3</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblTempHint">
+    <property name="geometry">
+     <rect>
+      <x>140</x>
+      <y>130</y>
+      <width>150</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>论域 10～40 ℃</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblHumIn">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>188</y>
+      <width>170</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>棚内湿度 H（%）</string>
+    </property>
+   </widget>
+   <widget class="QDial" name="dialHum">
+    <property name="geometry">
+     <rect>
+      <x>24</x>
+      <y>208</y>
+      <width>104</width>
+      <height>104</height>
+     </rect>
+    </property>
+    <property name="minimum">
+     <number>20</number>
+    </property>
+    <property name="maximum">
+     <number>95</number>
+    </property>
+    <property name="singleStep">
+     <number>1</number>
+    </property>
+    <property name="pageStep">
+     <number>5</number>
+    </property>
+    <property name="value">
+     <number>86</number>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdHum">
+    <property name="geometry">
+     <rect>
+      <x>140</x>
+      <y>222</y>
+      <width>112</width>
+      <height>44</height>
+     </rect>
+    </property>
+    <property name="digitCount">
+     <number>3</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblHumHint">
+    <property name="geometry">
+     <rect>
+      <x>140</x>
+      <y>268</y>
+      <width>160</width>
+      <height>34</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>论域 20～95 %
+外界 22 ℃ / 45 %</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblOut">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>330</y>
+      <width>170</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>通风开度 u（%）</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdOut">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>350</y>
+      <width>150</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="digitCount">
+     <number>4</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblMethodTitle">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>422</y>
+      <width>170</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>去模糊化方法</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="cbMethod">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>442</y>
+      <width>272</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <item>
+     <property name="text">
+      <string>重心法（加权中心，推荐）</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>最大隶属度法（课堂方法）</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QPushButton" name="btnCalc">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>482</y>
+      <width>272</width>
+      <height>38</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>① 单点计算并输出推理过程</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnAuto">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>528</y>
+      <width>132</width>
+      <height>38</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>② 启动自动调节</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnStop">
+    <property name="geometry">
+     <rect>
+      <x>160</x>
+      <y>528</y>
+      <width>132</width>
+      <height>38</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>③ 停止调节</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnSave">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>574</y>
+      <width>272</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>④ 导出运行数据 CSV</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblStatus">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>616</y>
+      <width>272</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>就绪：拖动旋钮可手动给定工况</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblScene">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>48</y>
+      <width>470</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>温室场景（通风窗随开度开合，风扇随开度升速）</string>
+    </property>
+   </widget>
+   <widget class="QWidget" name="sceneHost" native="true">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>68</y>
+      <width>470</width>
+      <height>278</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblChart">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>352</y>
+      <width>470</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>实时曲线（红：温度 ℃　蓝：湿度 %　绿：通风开度 %）</string>
+    </property>
+   </widget>
+   <widget class="QWidget" name="chartHost" native="true">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>372</y>
+      <width>470</width>
+      <height>272</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblLog">
+    <property name="geometry">
+     <rect>
+      <x>795</x>
+      <y>48</y>
+      <width>390</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>模糊推理过程</string>
+    </property>
+   </widget>
+   <widget class="QTextBrowser" name="textBrowser">
+    <property name="geometry">
+     <rect>
+      <x>795</x>
+      <y>68</y>
+      <width>390</width>
+      <height>262</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblRules">
+    <property name="geometry">
+     <rect>
+      <x>795</x>
+      <y>334</y>
+      <width>390</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>控制规则表与实时触发强度</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget">
+    <property name="geometry">
+     <rect>
+      <x>795</x>
+      <y>354</y>
+      <width>390</width>
+      <height>228</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lblNote">
+    <property name="geometry">
+     <rect>
+      <x>795</x>
+      <y>592</y>
+      <width>390</width>
+      <height>66</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>提示：手动模式下拖动两个旋钮设定工况，点 ① 得到该点的推理结论；
+自动模式下由仿真模型驱动温湿度变化，控制器每秒给出一次开度。
+导出 CSV 可用 Excel 直接打开。</string>
+    </property>
+    <property name="wordWrap">
+     <bool>true</bool>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
